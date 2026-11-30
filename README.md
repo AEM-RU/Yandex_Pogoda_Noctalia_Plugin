@@ -8,7 +8,7 @@
 
 Данные берутся с сайта «Яндекс.Погода». Официальный API Яндекса требует ключ, поэтому плагин читает страницу погоды — ключ не нужен. По умолчанию стоит Москва, обновление раз в 15 минут. Локацию и интервал можно поменять в настройках плагина.
 
-ID плагина: `aem-ru/yandex-pogoda`.
+ID плагина: `<username>/yandex-pogoda`. Здесь `<username>` — автор плагина; фактический ID показывает `noctalia msg plugins list`.
 
 Фон, цвета и шрифт виджет берёт из темы Noctalia, поэтому он выглядит как остальные виджеты рабочего стола.
 
@@ -37,7 +37,7 @@ Noctalia сама находит локальные плагины в `~/.local/
 noctalia msg plugins list | grep weather
 ```
 
-Должна появиться строка `aem-ru/yandex-pogoda [local] …` (сначала в статусе `disabled` — это нормально).
+Должна появиться строка `<username>/yandex-pogoda [local] …` (сначала в статусе `disabled` — это нормально).
 
 ### 2. Включить плагин
 
@@ -46,7 +46,7 @@ noctalia msg plugins list | grep weather
 Или командой:
 
 ```bash
-noctalia msg plugins enable aem-ru/yandex-pogoda
+noctalia msg plugins enable <username>/yandex-pogoda
 ```
 
 ### 3. Добавить виджет на рабочий стол
@@ -122,8 +122,8 @@ python3 ~/.local/share/noctalia/plugins/yandex-pogoda/fetch.py
 
 ```bash
 git -C ~/.local/share/noctalia/plugins/yandex-pogoda pull
-noctalia msg plugins disable aem-ru/yandex-pogoda
-noctalia msg plugins enable aem-ru/yandex-pogoda
+noctalia msg plugins disable <username>/yandex-pogoda
+noctalia msg plugins enable <username>/yandex-pogoda
 ```
 
 После обновления проверь настройки города: если ты менял город, он сохранится в настройках плагина.
@@ -133,7 +133,7 @@ noctalia msg plugins enable aem-ru/yandex-pogoda
 1. Отключить плагин:
 
    ```bash
-   noctalia msg plugins disable aem-ru/yandex-pogoda
+   noctalia msg plugins disable <username>/yandex-pogoda
    ```
 
 2. Удалить виджет с рабочего стола через редактор (`noctalia msg desktop-widgets-edit`).
@@ -146,7 +146,7 @@ noctalia msg plugins enable aem-ru/yandex-pogoda
 ## Если что-то не так
 
 - **Плагина нет в списке.** Проверь, что папка лежит в `~/.local/share/noctalia/plugins/` и внутри есть `plugin.toml`. Затем `noctalia msg plugins list | grep weather`.
-- **Плагин включён, но карточки нет.** Открой редактор виджетов и проверь, что **Weather (Yandex)** добавлен и не скрыт. На niri можно посмотреть слои: `niri msg layers | grep weather` — должна быть строка с `noctalia-desktop-widget-aem-ru/yandex-pogoda:desktop` в слое `Bottom`.
+- **Плагин включён, но карточки нет.** Открой редактор виджетов и проверь, что **Weather (Yandex)** добавлен и не скрыт. На niri можно посмотреть слои: `niri msg layers | grep weather` — должна быть строка с `noctalia-desktop-widget-<username>/yandex-pogoda:desktop` в слое `Bottom`.
 - **Пишет «нет связи».** Проверь интернет и запусти `fetch.py` вручную. Если Яндекс отвечает, но разбор падает — изменилась разметка страницы.
 - **Ошибка в скрипте.** Запусти:
 
