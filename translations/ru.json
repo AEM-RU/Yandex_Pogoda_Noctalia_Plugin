@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "city_url": {
+      "label": "Страница города",
+      "description": "Ссылка на город на Яндекс.Погоде, например https://yandex.ru/pogoda/ru/moscow"
+    },
+    "city_name": {
+      "label": "Название города",
+      "description": "Подпись на карточке погоды"
+    },
+    "refresh_minutes": {
+      "label": "Интервал обновления, минут",
+      "description": "Как часто запрашивать погоду. По умолчанию 15 минут."
+    }
+  }
+}

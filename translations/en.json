@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "city_url": {
+      "label": "City page",
+      "description": "Yandex Pogoda city URL, for example https://yandex.ru/pogoda/ru/moscow"
+    },
+    "city_name": {
+      "label": "City name",
+      "description": "Caption shown on the weather card"
+    },
+    "refresh_minutes": {
+      "label": "Refresh interval, minutes",
+      "description": "How often to fetch the weather. Default is 15 minutes."
+    }
+  }
+}
