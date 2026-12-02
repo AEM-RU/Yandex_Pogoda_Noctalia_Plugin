@@ -96,6 +96,8 @@ local function render()
       fontSize = 19,
       fontWeight = "bold",
       color = "on_surface",
+      maxWidth = 340,
+      maxLines = 2,
     }),
     ui.label({
       text = cur.feels ~= nil and ("Ощущается как " .. fmtTemp(cur.feels)) or "",
